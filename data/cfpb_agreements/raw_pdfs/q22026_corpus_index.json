@@ -1,0 +1,20 @@
+{
+  "quarter": "2026_Q2",
+  "corpus_root": "data/cfpb_agreements/raw_pdfs/Q22026",
+  "total_issuers": 806,
+  "total_pdfs": 5320,
+  "total_size_mb": 2432.97,
+  "verified_english_agreements": 19,
+  "verified_issuers": [
+    "BANK OF AMERICA, NATIONAL ASSOCIATION",
+    "BARCLAYS BANK DELAWARE",
+    "CAPITAL ONE, NATIONAL ASSOCIATION",
+    "CITIBANK, N.A.",
+    "JPMORGAN CHASE BANK, NATIONAL ASSOCIATION",
+    "NAVY FEDERAL CREDIT UNION",
+    "PNC Bank N.A.",
+    "SYNCHRONY FINANCIAL",
+    "U.S. BANK NATIONAL ASSOCIATION",
+    "UNION BANK & TRUST"
+  ]
+}

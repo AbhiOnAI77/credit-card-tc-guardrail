@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "card-tc-guardrail"
+version = "0.1.0"
+description = "Retail Banking Credit Card T&C & Fee-Disclosure Chatbot Hallucination Guardrail"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Abhishek Sachdeva" }
+]
+
+[project.urls]
+Homepage = "https://github.com/AbhiOnAI77/credit-card-tc-guardrail"
+Repository = "https://github.com/AbhiOnAI77/credit-card-tc-guardrail"
+keywords = [
+    "hallucination-detection",
+    "banking-ai",
+    "credit-card-compliance",
+    "cfpb",
+    "guardrails",
+    "nlp",
+    "xgboost",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.7.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4.0",
+    "transformers>=4.46.0",
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.44.0",
+    "outlines>=1.0.0",
+    "sentencepiece>=0.2.0",
+    "tokenizers>=0.20.0",
+    "huggingface-hub>=0.26.0",
+    "safetensors>=0.4.5",
+    "xgboost>=2.1.0",
+]
+ui = [
+    "gradio>=5.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "xgboost>=2.1.0",
+]
+
+[project.scripts]
+card-guardrail-api = "card_tc_guardrail.api.app:main"
+card-guardrail-ui = "card_tc_guardrail.ui.app:main"
+card-guardrail-eval = "card_tc_guardrail.eval_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

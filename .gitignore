@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Full CFPB Q2 2026 raw PDF archive (~2.3 GB, 5,320 PDFs across 806 issuers)
+# Keep manifest.json and eval/cfpb_grounding_eval.jsonl tracked in git
+data/cfpb_agreements/raw_pdfs/Q22026/
+
+# Runtime audit DBs / local logs
+*.db
+*.sqlite
+*.sqlite3
+audit_logs/
+.env
+.DS_Store

@@ -1,0 +1,41 @@
+name: CI — Credit Card T&C Guardrail
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check src tests scripts eval
+
+      - name: Run test suite (pytest)
+        run: pytest -v
+
+      - name: Verify unittest discovery compatibility
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Run CPU CFPB 2026 Q2 grounding evaluation smoke check
+        run: python eval/run_eval.py --backend cpu --mode cascade --report-json /tmp/ci_cfpb_report.json --summary-md /tmp/ci_cfpb_summary.md
